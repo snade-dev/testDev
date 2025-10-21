@@ -11,6 +11,7 @@ import {
   Shield,
   Upload,
   User,
+  BookMarked,
 } from "lucide-react"
 
 import { usePathname } from "next/navigation"
@@ -42,9 +43,13 @@ import { cn } from "@/lib/utils"
 
 const menuItems = [
     { href: "/dashboard", icon: Home, label: "Tableau de bord" },
+    { href: "/learning", icon: BookMarked, label: "Apprentissage" },
     { href: "/quizzes", icon: BookOpen, label: "Quiz & Challenges" },
     { href: "/games", icon: Gamepad2, label: "Mini-Jeux" },
-    { href: "/courses", icon: Upload, label: "Espace Enseignant" },
+]
+
+const teacherMenuItems = [
+    { href: "/teacher/courses", icon: Upload, label: "Espace Enseignant" },
     { href: "/admin", icon: Shield, label: "Administration" },
 ]
 
@@ -75,6 +80,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Link>
               </SidebarMenuItem>
             ))}
+          </SidebarMenu>
+           <SidebarMenu className="mt-auto">
+             {teacherMenuItems.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                    <Link href={item.href} legacyBehavior passHref>
+                    <SidebarMenuButton
+                        isActive={pathname.startsWith(item.href)}
+                        tooltip={item.label}
+                    >
+                        <item.icon />
+                        <span>{item.label}</span>
+                    </SidebarMenuButton>
+                    </Link>
+                </SidebarMenuItem>
+                ))}
           </SidebarMenu>
         </SidebarContent>
       </Sidebar>
