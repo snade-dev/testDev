@@ -1,0 +1,65 @@
+import type { User, LeaderboardUser, Badge, Quiz, Game, Course, UserRole } from '@/lib/types';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Award, BookOpen, BrainCircuit, Calendar, Flame, Target } from 'lucide-react';
+
+const avatar1 = PlaceHolderImages.find(p => p.id === 'avatar-1');
+const avatar2 = PlaceHolderImages.find(p => p.id === 'avatar-2');
+const avatar3 = PlaceHolderImages.find(p => p.id === 'avatar-3');
+
+export const mockUser: User = {
+  id: 'user-123',
+  name: 'Aïcha Traoré',
+  email: 'aicha.traore@example.com',
+  role: 'student',
+  avatarUrl: avatar1?.imageUrl || '',
+  points: 1250,
+  createdAt: '2023-09-01T10:00:00Z',
+};
+
+export const mockLeaderboard: LeaderboardUser[] = [
+  { rank: 1, id: 'user-123', name: 'Aïcha Traoré', avatarUrl: avatar1?.imageUrl || '', points: 1250 },
+  { rank: 2, id: 'user-456', name: 'Moussa Diarra', avatarUrl: avatar2?.imageUrl || '', points: 1100 },
+  { rank: 3, id: 'user-789', name: 'Fatoumata Coulibaly', avatarUrl: avatar3?.imageUrl || '', points: 950 },
+  { rank: 4, id: 'user-101', name: 'Sidi Koné', avatarUrl: 'https://picsum.photos/seed/sidi/100/100', points: 800 },
+  { rank: 5, id: 'user-112', name: 'Oumou Sangaré', avatarUrl: 'https://picsum.photos/seed/oumou/100/100', points: 720 },
+];
+
+export const mockBadges: Badge[] = [
+    { id: 'badge-1', name: 'Apprenti Curieux', icon: BookOpen, description: 'A terminé 5 quiz' },
+    { id: 'badge-2', name: 'Semaine Active', icon: Calendar, description: 'Connecté 7 jours de suite' },
+    { id: 'badge-3', name: 'Expert en Histoire', icon: Award, description: 'Score parfait en histoire' },
+    { id: 'badge-4', name: 'Maître des Maths', icon: Target, description: 'Score parfait en maths' },
+    { id: 'badge-5', name: 'Série de Feu', icon: Flame, description: 'A terminé un quiz chaque jour pendant 3 jours' },
+    { id: 'badge-6', name: 'Stratège', icon: BrainCircuit, description: 'A terminé un mini-jeu' },
+];
+
+const quizMath = PlaceHolderImages.find(p => p.id === 'quiz-math');
+const quizHistory = PlaceHolderImages.find(p => p.id === 'quiz-history');
+const quizScience = PlaceHolderImages.find(p => p.id === 'quiz-science');
+const gameGeo = PlaceHolderImages.find(p => p.id === 'game-geography');
+const gameCode = PlaceHolderImages.find(p => p.id === 'game-coding');
+
+export const mockQuizzes: Quiz[] = [
+    { id: 'math-1', title: 'Algèbre de base', subject: 'Mathématiques', description: 'Testez vos compétences en algèbre.', questionCount: 10, thumbnailUrl: quizMath?.imageUrl || '', imageHint: quizMath?.imageHint || ''},
+    { id: 'history-1', title: "L'Empire du Mali", subject: 'Histoire', description: 'Découvrez la riche histoire de l\'Empire du Mali.', questionCount: 15, thumbnailUrl: quizHistory?.imageUrl || '', imageHint: quizHistory?.imageHint || ''},
+    { id: 'science-1', title: 'Le Cycle de l\'Eau', subject: 'Sciences', description: 'Comprenez les différentes étapes du cycle de l\'eau.', questionCount: 12, thumbnailUrl: quizScience?.imageUrl || '', imageHint: quizScience?.imageHint || ''},
+];
+
+export const mockGames: Game[] = [
+    { id: 'geo-1', title: 'Capitales du Monde', description: 'Associez les pays à leurs capitales.', thumbnailUrl: gameGeo?.imageUrl || '', imageHint: gameGeo?.imageHint || ''},
+    { id: 'code-1', title: 'Logique de Blocs', description: 'Apprenez les bases de la programmation avec des blocs.', thumbnailUrl: gameCode?.imageUrl || '', imageHint: gameCode?.imageHint || ''},
+];
+
+export const mockUsersForAdmin: Omit<User, 'points'>[] = [
+  { id: 'user-123', name: 'Aïcha Traoré', email: 'aicha.t@example.com', role: 'student', avatarUrl: avatar1?.imageUrl || '', createdAt: '2023-09-01' },
+  { id: 'user-456', name: 'Moussa Diarra', email: 'moussa.d@example.com', role: 'student', avatarUrl: avatar2?.imageUrl || '', createdAt: '2023-09-02' },
+  { id: 'user-789', name: 'Fatoumata Coulibaly', email: 'fatou.c@example.com', role: 'student', avatarUrl: avatar3?.imageUrl || '', createdAt: '2023-09-03' },
+  { id: 'teacher-1', name: 'Prof. Diallo', email: 'prof.diallo@example.com', role: 'teacher', avatarUrl: 'https://picsum.photos/seed/diallo/100/100', createdAt: '2023-08-15' },
+  { id: 'admin-1', name: 'Admin', email: 'admin@malibots.com', role: 'admin', avatarUrl: 'https://picsum.photos/seed/admin/100/100', createdAt: '2023-08-01' },
+];
+
+export const mockCoursesForAdmin: Course[] = [
+    { id: 'course-1', title: 'Introduction à la Biologie', author: 'Prof. Diallo', type: 'PDF', createdAt: '2023-10-05', description: 'Un document PDF couvrant les bases de la biologie.' },
+    { id: 'course-2', title: 'Leçon de Géométrie', author: 'Prof. Diallo', type: 'Vidéo', createdAt: '2023-10-10', description: 'Une leçon vidéo sur les formes géométriques.' },
+    { id: 'course-3', title: 'Quiz sur la Révolution Française', author: 'Prof. Cissé', type: 'Quiz', createdAt: '2023-10-12', description: 'Un quiz interactif créé par un enseignant.' },
+];

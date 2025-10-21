@@ -1,3 +1,82 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-students",
+      "description": "Happy Malian students learning with technology.",
+      "imageUrl": "https://images.unsplash.com/photo-1632215863479-201029d93143?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhZnJpY2FuJTIwc3R1ZGVudHMlMjBjbGFzc3Jvb218ZW58MHx8fHwxNzYxMDA5Njk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "african students classroom"
+    },
+    {
+      "id": "feature-quiz",
+      "description": "An interactive quiz interface on a tablet.",
+      "imageUrl": "https://images.unsplash.com/photo-1704565521944-2a6f3d2007b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxxdWl6JTIwaW50ZXJmYWNlfGVufDB8fHx8MTc2MTAwOTY5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "quiz interface"
+    },
+    {
+      "id": "feature-games",
+      "description": "A colorful educational game on a screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1600880291298-8481039492bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxlZHVjYXRpb25hbCUyMGdhbWV8ZW58MHx8fHwxNzYxMDA5Njk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "educational game"
+    },
+    {
+      "id": "feature-resources",
+      "description": "A teacher uploading educational content.",
+      "imageUrl": "https://images.unsplash.com/photo-1616531770192-6eaea74c2456?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvbmxpbmUlMjBjb3Vyc2V8ZW58MHx8fHwxNzYwOTg3ODAzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "online course"
+    },
+    {
+      "id": "feature-progress",
+      "description": "A dashboard showing student progress and badges.",
+      "imageUrl": "https://images.unsplash.com/photo-1748439146117-31978164865d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXNoYm9hcmQlMjBjaGFydHxlbnwwfHx8fDE3NjA5OTgxNTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dashboard chart"
+    },
+    {
+      "id": "avatar-1",
+      "description": "Avatar for a student named Aïcha Traoré.",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MDk0MDg0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-2",
+      "description": "Avatar for a student named Moussa Diarra.",
+      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA5MjE0MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-3",
+      "description": "Avatar for a student named Fatoumata Coulibaly.",
+      "imageUrl": "https://images.unsplash.com/photo-1614436201459-156d322d38c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzbWlsaW5nJTIwd29tYW58ZW58MHx8fHwxNzYwOTQ3MTY1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smiling woman"
+    },
+    {
+      "id": "quiz-math",
+      "description": "Thumbnail for a math quiz.",
+      "imageUrl": "https://images.unsplash.com/photo-1758685733737-71f8945decf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYXRoZW1hdGljcyUyMGJsYWNrYm9hcmR8ZW58MHx8fHwxNzYwOTIwMTg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mathematics blackboard"
+    },
+    {
+      "id": "quiz-history",
+      "description": "Thumbnail for a history quiz.",
+      "imageUrl": "https://images.unsplash.com/photo-1760383702422-9d9f15cbab02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoaXN0b3JpY2FsJTIwbWFudXNjcmlwdHxlbnwwfHx8fDE3NjEwMDk2OTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "historical manuscript"
+    },
+    {
+      "id": "quiz-science",
+      "description": "Thumbnail for a science quiz.",
+      "imageUrl": "https://images.unsplash.com/photo-1616996692022-60cb0f438b0d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaGVtaXN0cnklMjBiZWFrZXJzfGVufDB8fHx8MTc2MTAwOTY5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chemistry beakers"
+    },
+    {
+      "id": "game-geography",
+      "description": "Thumbnail for a geography game.",
+      "imageUrl": "https://images.unsplash.com/photo-1650526087824-163941841b52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3b3JsZCUyMG1hcHxlbnwwfHx8fDE3NjA5MzM4NTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "world map"
+    },
+    {
+      "id": "game-coding",
+      "description": "Thumbnail for a coding game.",
+      "imageUrl": "https://images.unsplash.com/photo-1664570000007-db164768644d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb2RlJTIwc2NyZWVufGVufDB8fHx8MTc2MDk2MjA4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "code screen"
+    }
+  ]
 }
