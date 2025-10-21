@@ -37,7 +37,7 @@ export default function QuizzesPage() {
                 </CardContent>
                 <CardFooter className="p-0 mt-4">
                 <Button asChild className="w-full">
-                    <Link href="#">
+                    <Link href={`/quizzes/${quiz.id}`}>
                     Commencer le quiz ({quiz.questionCount} questions)
                     <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
