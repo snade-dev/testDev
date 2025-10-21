@@ -1,4 +1,5 @@
 
+
 export type UserRole = 'student' | 'teacher' | 'admin';
 
 export type User = {
@@ -44,13 +45,20 @@ export type Game = {
     imageHint: string;
 };
 
+export type Chapter = {
+    id: string;
+    title: string;
+    content: string;
+    videoUrl?: string;
+};
+
 export type Course = {
     id: string;
     title: string;
-    description: string;
+    description: string; // This will act as the course introduction
     author: string;
     type: 'Texte' | 'Vidéo' | 'Quiz' | 'Mixte';
     createdAt: string;
-    videoUrl?: string;
-    content?: string;
+    chapters: Chapter[];
 };
+
