@@ -53,7 +53,7 @@ const teacherMenuItems = [
     { href: "/admin", icon: Shield, label: "Administration" },
 ]
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
 
   return (
