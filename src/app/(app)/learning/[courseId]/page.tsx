@@ -3,9 +3,10 @@ import { mockCoursesForAdmin } from "@/lib/mock-data";
 import { notFound } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { FileText, Video, HelpCircle, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Separator } from "@/components/ui/separator";
 
 export default function CourseDetailPage({ params }: { params: { courseId: string } }) {
   const course = mockCoursesForAdmin.find((c) => c.id === params.courseId);
@@ -14,18 +15,8 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
     notFound();
   }
 
-  const getCourseIcon = (type: string) => {
-    switch (type) {
-      case "PDF":
-        return <FileText className="h-12 w-12 text-primary" />;
-      case "Vidéo":
-        return <Video className="h-12 w-12 text-primary" />;
-      case "Quiz":
-        return <HelpCircle className="h-12 w-12 text-primary" />;
-      default:
-        return null;
-    }
-  };
+  const hasVideo = course.videoUrl;
+  const hasTextContent = course.content;
 
   return (
     <div className="space-y-8">
@@ -40,31 +31,55 @@ export default function CourseDetailPage({ params }: { params: { courseId: strin
             <p className="text-muted-foreground mt-2">Par {course.author} - Créé le {new Date(course.createdAt).toLocaleDateString()}</p>
         </div>
 
-      <Card>
-        <CardHeader>
-          <div className="flex justify-between items-start">
-            <div>
-                <CardTitle>Contenu du cours</CardTitle>
-                <CardDescription>{course.description}</CardDescription>
+        <div className="grid gap-8 lg:grid-cols-3">
+            <div className="lg:col-span-2 space-y-6">
+                {hasVideo && (
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Vidéo du cours</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="aspect-video w-full rounded-lg overflow-hidden bg-muted">
+                                <iframe 
+                                    src={course.videoUrl}
+                                    title="YouTube video player" 
+                                    frameBorder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    allowFullScreen
+                                    className="w-full h-full"
+                                ></iframe>
+                            </div>
+                        </CardContent>
+                    </Card>
+                )}
+
+                {hasTextContent && (
+                     <Card>
+                        <CardHeader>
+                            <CardTitle>Contenu du cours</CardTitle>
+                        </CardHeader>
+                        <CardContent className="prose max-w-none dark:prose-invert">
+                            <p>{course.content}</p>
+                        </CardContent>
+                    </Card>
+                )}
             </div>
-            <Badge variant="secondary">{course.type}</Badge>
-          </div>
-        </CardHeader>
-        <CardContent>
-            <div className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted bg-muted/20 p-12 text-center">
-                <div className="rounded-full bg-primary/10 p-4">
-                    {getCourseIcon(course.type)}
-                </div>
-                <h3 className="text-xl font-semibold">Contenu {course.type}</h3>
-                <p className="text-muted-foreground max-w-md">
-                    Le contenu de ce cours sera affiché ici. Pour l'instant, ceci est une représentation visuelle du type de contenu.
-                </p>
-                <Button>
-                    {course.type === 'Vidéo' ? 'Lancer la vidéo' : 'Ouvrir le document'}
-                </Button>
+
+            <div className="lg:col-span-1">
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>À propos de ce cours</CardTitle>
+                        <Separator className="my-2"/>
+                        <CardDescription>{course.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="flex flex-wrap gap-2">
+                            <Badge variant="secondary">{course.type}</Badge>
+                        </div>
+                    </CardContent>
+                </Card>
             </div>
-        </CardContent>
-      </Card>
+        </div>
     </div>
   );
 }

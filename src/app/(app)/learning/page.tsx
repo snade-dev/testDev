@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/card";
 import { mockCoursesForAdmin } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
-import { PlayCircle } from "lucide-react";
+import { PlayCircle, FileText } from "lucide-react";
 
 export default function LearningPage() {
   return (
@@ -25,7 +25,7 @@ export default function LearningPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {mockCoursesForAdmin.map((course) => (
+        {mockCoursesForAdmin.filter(c => c.type !== 'Quiz').map((course) => (
           <Card key={course.id} className="flex flex-col">
             <CardHeader>
               <CardTitle className="font-headline">{course.title}</CardTitle>
@@ -37,11 +37,11 @@ export default function LearningPage() {
                 <p className="text-sm line-clamp-3">{course.description}</p>
             </CardContent>
             <CardFooter className="flex justify-between items-center">
-                <Badge variant={course.type === 'Vidéo' ? 'default' : 'secondary'}>{course.type}</Badge>
+                <Badge variant={course.type === 'Vidéo' ? 'default' : course.type === 'Mixte' ? 'destructive' : 'secondary'}>{course.type}</Badge>
                 <Button asChild size="sm">
                     <Link href={`/learning/${course.id}`}>
                         Commencer
-                        <PlayCircle className="ml-2 h-4 w-4" />
+                        {course.type === 'Vidéo' || course.type === 'Mixte' ? <PlayCircle className="ml-2 h-4 w-4" /> : <FileText className="ml-2 h-4 w-4" />}
                     </Link>
                 </Button>
             </CardFooter>

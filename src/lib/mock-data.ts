@@ -1,3 +1,4 @@
+
 import type { User, LeaderboardUser, Badge, Quiz, Game, Course, UserRole } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Award, BookOpen, BrainCircuit, Calendar, Flame, Target } from 'lucide-react';
@@ -59,7 +60,34 @@ export const mockUsersForAdmin: Omit<User, 'points'>[] = [
 ];
 
 export const mockCoursesForAdmin: Course[] = [
-    { id: 'course-1', title: 'Introduction à la Biologie', author: 'Prof. Diallo', type: 'PDF', createdAt: '2023-10-05', description: 'Un document PDF couvrant les bases de la biologie.' },
-    { id: 'course-2', title: 'Leçon de Géométrie', author: 'Prof. Diallo', type: 'Vidéo', createdAt: '2023-10-10', description: 'Une leçon vidéo sur les formes géométriques.' },
-    { id: 'course-3', title: 'Quiz sur la Révolution Française', author: 'Prof. Cissé', type: 'Quiz', createdAt: '2023-10-12', description: 'Un quiz interactif créé par un enseignant.' },
+    { 
+        id: 'course-1', 
+        title: 'Introduction à la Biologie', 
+        author: 'Prof. Diallo', 
+        type: 'Texte', 
+        createdAt: '2023-10-05', 
+        description: 'Un document couvrant les bases de la biologie, y compris la structure cellulaire, la génétique et l\'évolution.',
+        content: 'La biologie est la science de la vie. Elle étudie les organismes vivants, leurs interactions entre eux et avec leur environnement. Ce cours commencera par explorer la brique fondamentale de la vie : la cellule. Nous examinerons les différences entre les cellules procaryotes et eucaryotes, et nous nous plongerons dans les organites qui composent une cellule eucaryote typique, comme le noyau, les mitochondries et le réticulum endoplasmique. Ensuite, nous aborderons les principes de la génétique, en commençant par les travaux de Mendel sur l\'hérédité et en progressant jusqu\'à la structure de l\'ADN et la manière dont l\'information génétique est traduite en protéines. Enfin, nous explorerons la théorie de l\'évolution par la sélection naturelle, une pierre angulaire de la biologie moderne qui explique l\'incroyable diversité de la vie sur Terre.'
+    },
+    { 
+        id: 'course-2', 
+        title: 'Leçon de Géométrie', 
+        author: 'Prof. Diallo', 
+        type: 'Vidéo', 
+        createdAt: '2023-10-10', 
+        description: 'Une leçon vidéo sur les formes géométriques de base, leurs propriétés et comment calculer leur aire et leur périmètre.',
+        videoUrl: 'https://www.youtube.com/embed/videoseries?list=PL35B83321A4329245'
+    },
+    { 
+        id: 'course-3', 
+        title: 'La Révolution Française', 
+        author: 'Prof. Cissé', 
+        type: 'Mixte', 
+        createdAt: '2023-10-12', 
+        description: 'Un cours complet sur la Révolution française, combinant une vidéo d\'introduction et une analyse textuelle approfondie.',
+        videoUrl: 'https://www.youtube.com/embed/videoseries?list=PL35B83321A4329245',
+        content: 'La Révolution française (1789-1799) fut une période de bouleversements sociaux et politiques radicaux en France. Elle a mis fin à la monarchie, établi une république et a connu de violentes périodes de troubles politiques, pour finalement aboutir à une dictature sous Napoléon. Cette section explorera les causes profondes de la révolution, y compris les inégalités sociales, la crise financière de l\'Ancien Régime et l\'influence des idées des Lumières. Nous suivrons les événements clés, de la prise de la Bastille à la Terreur, en examinant le rôle de figures majeures comme Robespierre, Danton et Marat. Enfin, nous analyserons l\'héritage durable de la Révolution, notamment la Déclaration des droits de l\'homme et du citoyen, et son impact sur le monde moderne.'
+    },
+     { id: 'course-4', title: 'Quiz sur la Révolution Française', author: 'Prof. Cissé', type: 'Quiz', createdAt: '2023-10-12', description: 'Un quiz interactif créé par un enseignant.' },
+
 ];

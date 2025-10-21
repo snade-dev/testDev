@@ -1,3 +1,4 @@
+
 export type UserRole = 'student' | 'teacher' | 'admin';
 
 export type User = {
@@ -48,6 +49,8 @@ export type Course = {
     title: string;
     description: string;
     author: string;
-    type: 'PDF' | 'Vidéo' | 'Quiz';
+    type: 'Texte' | 'Vidéo' | 'Quiz' | 'Mixte';
     createdAt: string;
+    videoUrl?: string;
+    content?: string;
 };
