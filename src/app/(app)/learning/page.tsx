@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -38,7 +39,7 @@ export default function LearningPage() {
             <CardFooter className="flex justify-between items-center">
                 <Badge variant={course.type === 'Vidéo' ? 'default' : 'secondary'}>{course.type}</Badge>
                 <Button asChild size="sm">
-                    <Link href="#">
+                    <Link href={`/learning/${course.id}`}>
                         Commencer
                         <PlayCircle className="ml-2 h-4 w-4" />
                     </Link>
