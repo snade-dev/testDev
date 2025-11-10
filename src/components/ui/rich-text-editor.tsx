@@ -6,7 +6,31 @@ import { useMemo } from "react"
 
 // Dynamically import ReactQuill to avoid SSR issues
 const ReactQuill = dynamic(
-  () => import("react-quill"), 
+  () => {
+      // Import Quill and register the necessary modules
+      const Quill = require("quill")
+      const Clipboard = Quill.import("modules/clipboard")
+      const Delta = Quill.import("delta")
+
+      // Custom clipboard to handle plain text pasting better
+      class PlainTextClipboard extends Clipboard {
+        onPaste(e: ClipboardEvent) {
+          if (e.clipboardData && e.clipboardData.getData) {
+            const text = e.clipboardData.getData('text/plain');
+            const delta = new Delta().insert(text);
+            this.quill.updateContents(delta, 'silent');
+            this.quill.setSelection(this.quill.getSelection().index + text.length, 0, 'silent');
+            this.quill.scroll.checkScroll();
+            e.preventDefault();
+            return;
+          }
+          super.onPaste(e);
+        }
+      }
+      Quill.register("modules/clipboard", PlainTextClipboard, true)
+
+      return import("react-quill")
+    },
   { ssr: false }
 )
 
@@ -29,6 +53,9 @@ export function RichTextEditor({ value, onChange }: RichTextEditorProps) {
       ['link', 'image', 'video'],
       ['clean']
     ],
+    clipboard: {
+        matchVisual: false,
+    }
   }), [])
 
   return (
