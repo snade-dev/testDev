@@ -11,6 +11,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { useToast } from "@/hooks/use-toast"
+import { RichTextEditor } from "@/components/ui/rich-text-editor"
 
 const chapterSchema = z.object({
   title: z.string().min(1, "Le titre du chapitre est requis."),
@@ -132,7 +133,7 @@ export default function TeacherCoursesPage() {
                         <FormItem>
                           <FormLabel>Contenu du chapitre (Texte)</FormLabel>
                           <FormControl>
-                            <Textarea rows={5} placeholder="Rédigez le contenu textuel de votre chapitre ici..." {...field} />
+                            <RichTextEditor {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
