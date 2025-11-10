@@ -1,13 +1,22 @@
-diff --git a/node_modules/react-quill/lib/component.js b/node_modules/react-quill/lib/component.js
-index 291d198..6fde668 100644
---- a/node_modules/react-quill/lib/component.js
-+++ b/node_modules/react-quill/lib/component.js
-@@ -351,7 +351,7 @@
+diff --git a/node_modules/react-quill/lib/index.js b/node_modules/react-quill/lib/index.js
+index 2734149..a64526f 100644
+--- a/node_modules/react-quill/lib/index.js
++++ b/node_modules/react-quill/lib/index.js
+@@ -370,7 +370,7 @@ class ReactQuill extends React.Component {
+ 	 */
+ 	getEditor: function getEditor() {
+ 		if (!this.quill) return;
+-		return this.quill;
++		return this.quill; 
  	},
  
+ 	/**
+@@ -382,7 +382,7 @@ class ReactQuill extends React.Component {
+ 	 */
  	getEditorNode: function getEditorNode() {
--		return ReactDOM.findDOMNode(this);
-+		return this.quill.root;
+ 		if (!this.unprivilegedEditor) return;
+-		return _reactDom2.default.findDOMNode(this.unprivilegedEditor);
++		return this.unprivilegedEditor.getEditor().root;
  	},
  
- 	/*
+ 	/**
