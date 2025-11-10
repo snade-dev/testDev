@@ -1,13 +1,43 @@
-diff --git a/node_modules/react-quill/lib/index.js b/node_modules/react-quill/lib/index.js
-index 273b45e..6257d90 100644
+patch-package
 --- a/node_modules/react-quill/lib/index.js
 +++ b/node_modules/react-quill/lib/index.js
-@@ -359,7 +359,7 @@
+@@ -325,7 +325,7 @@
  	},
  
- 	getEditorNode: function getEditorNode() {
--		return _reactDom2.default.findDOMNode(this.editor);
-+		return this.editor;
+ 	getEditor: function() {
+-		return this.quill;
++		return this.quill
  	},
  
- 	getEditingArea: function getEditingArea() {
+ 	getEditingArea: function() {
+@@ -333,7 +333,7 @@
+ 	},
+ 
+ 	getSelection: function() {
+-		return this.quill.getSelection();
++		return this.quill.getSelection()
+ 	},
+ 
+ 	getBounds: function(index, length) {
+@@ -350,9 +350,7 @@
+ 	 * conveniently via `this.refs.quill.getEditor()`.
+ 	 */
+ 	focus: function() {
+-		this.quill.focus();
+-		var el = ReactDOM.findDOMNode(this.editingArea);
+-		el.focus();
++		this.quill.focus()
+ 	},
+ 
+ 	/**
+@@ -361,9 +359,7 @@
+ 	 * conveniently via `this.refs.quill.getEditor()`.
+ 	 */
+ 	blur: function() {
+-		this.selection = this.getSelection();
+-		var el = ReactDOM.findDOMNode(this.editingArea);
+-		el.blur();
++		this.selection = this.getSelection()
+ 	},
+ 
+ 	/**
