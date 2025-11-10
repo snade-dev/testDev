@@ -16,6 +16,7 @@ const chapterSchema = z.object({
   title: z.string().min(1, "Le titre du chapitre est requis."),
   content: z.string().min(1, "Le contenu est requis."),
   videoUrl: z.string().url("Veuillez entrer une URL valide.").optional().or(z.literal('')),
+  files: z.any().optional(),
 })
 
 const courseSchema = z.object({
@@ -131,7 +132,7 @@ export default function TeacherCoursesPage() {
                         <FormItem>
                           <FormLabel>Contenu du chapitre (Texte)</FormLabel>
                           <FormControl>
-                            <Textarea placeholder="Rédigez le contenu textuel de votre chapitre ici..." {...field} />
+                            <Textarea rows={5} placeholder="Rédigez le contenu textuel de votre chapitre ici..." {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -147,6 +148,19 @@ export default function TeacherCoursesPage() {
                             <Input placeholder="https://www.youtube.com/watch?v=..." {...field} />
                           </FormControl>
                            <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name={`chapters.${index}.files`}
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Fichier(s) à joindre (Optionnel)</FormLabel>
+                          <FormControl>
+                            <Input type="file" multiple {...form.register(`chapters.${index}.files`)} />
+                          </FormControl>
+                          <FormMessage />
                         </FormItem>
                       )}
                     />
