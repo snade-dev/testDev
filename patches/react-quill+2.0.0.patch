@@ -1,22 +1,13 @@
-diff --git a/node_modules/react-quill/lib/index.js b/node_modules/react-quill/lib/index.js
-index 2735773..0ff2692 100644
---- a/node_modules/react-quill/lib/index.js
-+++ b/node_modules/react-quill/lib/index.js
-@@ -21,7 +21,7 @@
- var Quill = require('quill');
- var PropTypes = require('prop-types');
- var React = require('react');
--var ReactDOM = require('react-dom');
-+var ReactDOM = require('react-dom/client');
- var isEqual = require('lodash/isEqual');
- var isFunction = require('lodash/isFunction');
- var debounce = require('lodash/debounce');
-@@ -539,7 +539,7 @@
+diff --git a/node_modules/react-quill/lib/component.js b/node_modules/react-quill/lib/component.js
+index 291d198..6fde668 100644
+--- a/node_modules/react-quill/lib/component.js
++++ b/node_modules/react-quill/lib/component.js
+@@ -351,7 +351,7 @@
  	},
  
- 	getEditorNode: function() {
--		return ReactDOM.findDOMNode(this.editor);
-+		return this.editor.current;
+ 	getEditorNode: function getEditorNode() {
+-		return ReactDOM.findDOMNode(this);
++		return this.quill.root;
  	},
  
  	/*
