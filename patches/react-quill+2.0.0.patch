@@ -1,43 +1,22 @@
-patch-package
+diff --git a/node_modules/react-quill/lib/index.js b/node_modules/react-quill/lib/index.js
+index 2735773..0ff2692 100644
 --- a/node_modules/react-quill/lib/index.js
 +++ b/node_modules/react-quill/lib/index.js
-@@ -325,7 +325,7 @@
+@@ -21,7 +21,7 @@
+ var Quill = require('quill');
+ var PropTypes = require('prop-types');
+ var React = require('react');
+-var ReactDOM = require('react-dom');
++var ReactDOM = require('react-dom/client');
+ var isEqual = require('lodash/isEqual');
+ var isFunction = require('lodash/isFunction');
+ var debounce = require('lodash/debounce');
+@@ -539,7 +539,7 @@
  	},
  
- 	getEditor: function() {
--		return this.quill;
-+		return this.quill
+ 	getEditorNode: function() {
+-		return ReactDOM.findDOMNode(this.editor);
++		return this.editor.current;
  	},
  
- 	getEditingArea: function() {
-@@ -333,7 +333,7 @@
- 	},
- 
- 	getSelection: function() {
--		return this.quill.getSelection();
-+		return this.quill.getSelection()
- 	},
- 
- 	getBounds: function(index, length) {
-@@ -350,9 +350,7 @@
- 	 * conveniently via `this.refs.quill.getEditor()`.
- 	 */
- 	focus: function() {
--		this.quill.focus();
--		var el = ReactDOM.findDOMNode(this.editingArea);
--		el.focus();
-+		this.quill.focus()
- 	},
- 
- 	/**
-@@ -361,9 +359,7 @@
- 	 * conveniently via `this.refs.quill.getEditor()`.
- 	 */
- 	blur: function() {
--		this.selection = this.getSelection();
--		var el = ReactDOM.findDOMNode(this.editingArea);
--		el.blur();
-+		this.selection = this.getSelection()
- 	},
- 
- 	/**
+ 	/*
