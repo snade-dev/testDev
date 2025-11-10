@@ -26,9 +26,6 @@ export function RichTextEditor({ value, onChange }: RichTextEditorProps) {
       ['link', 'image', 'video'],
       ['clean']
     ],
-     clipboard: {
-        matchVisual: false,
-    }
   }), [])
 
   return (
